@@ -42,6 +42,7 @@ Chaves de API costumam acabar espalhadas entre aplicativos de notas, planilhas, 
 - Desbloqueio opcional com Windows Hello (somente no Windows). A senha mestra é protegida pelo DPAPI do Windows e nunca sai do computador.
 - Bloquear pelo aplicativo ou pela bandeja. Ao fechar a janela, o Chaves pode continuar em segundo plano.
 - Interface em português, inglês e chinês, com a escolha salva localmente.
+- Tema claro, escuro ou automático, seguindo a configuração do computador.
 - Importação automática de cofres antigos do Chaves.
 - Teclado: `Ctrl K` (ou `⌘K`) foca a busca, `Esc` limpa.
 - Sem conta, sem sincronização, sem análise de uso e sem requisições de rede.

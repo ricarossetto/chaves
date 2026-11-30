@@ -57,6 +57,11 @@ const pt: LocaleDict = {
   All: "Tudo",
   "No folder": "Sem pasta",
   Language: "Idioma",
+  Theme: "Tema",
+  "Dark mode": "Modo escuro",
+  "Follow computer theme": "Seguir o tema do computador",
+  Light: "Claro",
+  Dark: "Escuro",
 
   Search: "Busca",
   "New key": "Nova chave",
@@ -302,6 +307,11 @@ const zh: LocaleDict = {
   All: "全部",
   "No folder": "无文件夹",
   Language: "语言",
+  Theme: "主题",
+  "Dark mode": "深色模式",
+  "Follow computer theme": "跟随电脑主题",
+  Light: "浅色",
+  Dark: "深色",
 
   Search: "搜索",
   "New key": "新建密钥",

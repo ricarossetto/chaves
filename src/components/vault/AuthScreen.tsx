@@ -22,6 +22,7 @@ import { EASE_OUT } from "@/lib/ease";
 import { useI18n, type Locale } from "@/lib/i18n";
 import type { HelloStatus } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { ThemeControl } from "./ThemeControl";
 
 interface AuthScreenProps {
   mode: "setup" | "locked";
@@ -147,8 +148,8 @@ export function AuthScreen({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(60% 55% at 50% 8%, rgba(138,119,72,0.10), transparent 70%)," +
-            "radial-gradient(45% 40% at 80% 92%, rgba(111,127,91,0.08), transparent 72%)",
+            "radial-gradient(60% 55% at 50% 8%, var(--glow-warm), transparent 70%)," +
+            "radial-gradient(45% 40% at 80% 92%, var(--glow-olive), transparent 72%)",
         }}
       />
 
@@ -173,21 +174,24 @@ export function AuthScreen({
             </p>
           </div>
 
-          <div className="ml-auto flex items-center gap-1.5">
-            <Languages className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
-            <Select value={locale} onValueChange={(value) => setLocale(value as Locale)}>
-              <SelectTrigger
-                className="h-8 w-[108px] rounded-md border-border bg-card text-[11px]"
-                aria-label={t("Language")}
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="pt-BR">Português</SelectItem>
-                <SelectItem value="en-US">English</SelectItem>
-                <SelectItem value="zh-CN">中文</SelectItem>
-              </SelectContent>
-            </Select>
+          <div className="ml-auto flex items-center gap-3">
+            <ThemeControl compact />
+            <div className="flex items-center gap-1.5">
+              <Languages className="size-3.5 text-muted-foreground" strokeWidth={1.5} />
+              <Select value={locale} onValueChange={(value) => setLocale(value as Locale)}>
+                <SelectTrigger
+                  className="h-8 w-[108px] rounded-md border-border bg-card text-[11px]"
+                  aria-label={t("Language")}
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="pt-BR">Português</SelectItem>
+                  <SelectItem value="en-US">English</SelectItem>
+                  <SelectItem value="zh-CN">中文</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
           </div>
         </motion.header>
 

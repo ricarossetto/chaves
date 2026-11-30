@@ -103,6 +103,10 @@
     --sidebar-accent-foreground: #1e201d;
     --sidebar-border: #d9d3c5;
     --sidebar-ring: #8a7748;
+    /* Two pools of light behind the lock screen and the loading frame. Tokens
+       instead of inline rgba so the dark palette can warm them up. */
+    --glow-warm: rgba(138, 119, 72, 0.1);
+    --glow-olive: rgba(111, 127, 91, 0.08);
 
     /* Paper depth. Kept in one place so cards, dialogs and toasts cast the
        same light instead of each inventing a shadow. Named `elevation-*` to
@@ -121,6 +125,65 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.8),
         0 2px 4px -2px rgba(30, 32, 29, 0.1),
         0 24px 48px -24px rgba(30, 32, 29, 0.28);
+}
+
+/* Night ink. Same paper system, same olive and brass accents, read under a
+   lamp instead of daylight: surfaces go warm charcoal, never blue-grey, and
+   the light that caught the top edge of a sheet becomes a faint rim. */
+.dark {
+    color-scheme: dark;
+    --background: #141510;
+    --foreground: #eae5d9;
+    --card: #1b1c16;
+    --card-foreground: #eae5d9;
+    --popover: #20211a;
+    --popover-foreground: #eae5d9;
+    --primary: #c7ae76;
+    --primary-foreground: #1b1c16;
+    --secondary: #272820;
+    --secondary-foreground: #e6e1d5;
+    --muted: #212219;
+    --muted-foreground: #a39d8f;
+    --accent: #2d2e25;
+    --accent-foreground: #f0ebe0;
+    --destructive: #d78a7b;
+    --success: #94b487;
+    --success-foreground: #141510;
+    --border: #33342b;
+    --input: #3b3c31;
+    --ring: #b9a06b;
+    --border-strong: #4a4b3d;
+    --chart-1: #93a87c;
+    --chart-2: #c9a45f;
+    --chart-3: #8fa2aa;
+    --chart-4: #b9807a;
+    --chart-5: #8d8e86;
+    --sidebar: #10110c;
+    --sidebar-foreground: #eae5d9;
+    --sidebar-primary: #c7ae76;
+    --sidebar-primary-foreground: #1b1c16;
+    --sidebar-accent: #24251d;
+    --sidebar-accent-foreground: #f0ebe0;
+    --sidebar-border: #2e2f26;
+    --sidebar-ring: #b9a06b;
+    --glow-warm: rgba(199, 174, 118, 0.1);
+    --glow-olive: rgba(147, 168, 124, 0.06);
+
+    /* Shadows do the opposite job at night: they cut the sheet out of the
+       dark instead of lifting it off the paper, and the top rim all but
+       disappears. */
+    --elevation-paper:
+        inset 0 1px 0 rgba(255, 255, 255, 0.04),
+        0 1px 1px rgba(0, 0, 0, 0.35),
+        0 1px 2px rgba(0, 0, 0, 0.3);
+    --elevation-lift:
+        inset 0 1px 0 rgba(255, 255, 255, 0.05),
+        0 1px 2px rgba(0, 0, 0, 0.35),
+        0 10px 24px -18px rgba(0, 0, 0, 0.9);
+    --elevation-float:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 2px 4px -2px rgba(0, 0, 0, 0.45),
+        0 24px 48px -20px rgba(0, 0, 0, 0.8);
 }
 
 /* Motion tokens for the whole app.
@@ -189,6 +252,11 @@
     background-size: 180px 180px;
   }
 
+  /* The same grain reads louder over charcoal, so it steps back. */
+  .dark body::after {
+    opacity: 0.035;
+  }
+
   /* Anyone who asks the system for more contrast gets clean type instead of
      texture. Also the honest fallback if a GPU chokes on the layer. */
   @media (prefers-contrast: more) {
@@ -206,6 +274,11 @@
   ::selection {
     background: #ded3b8;
     color: #1e201d;
+  }
+
+  .dark ::selection {
+    background: #4a4227;
+    color: #f3eee2;
   }
 
   button,
@@ -250,6 +323,10 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--border-strong);
+}
+
+.dark * {
+  scrollbar-color: var(--border-strong) transparent;
 }
 
 @layer components {

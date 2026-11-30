@@ -3,7 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Chaves</title>
+    <script>
+      // Runs before the bundle so the first paint already has the right
+      // palette; otherwise a dark-themed computer flashes cream for a frame.
+      (function () {
+        try {
+          var saved = localStorage.getItem("chaves.theme");
+          var dark =
+            saved === "dark" ||
+            (saved !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          if (dark) root.classList.add("dark");
+          root.style.colorScheme = dark ? "dark" : "light";
+        } catch (error) {
+          // localStorage unavailable: CSS keeps the light palette.
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

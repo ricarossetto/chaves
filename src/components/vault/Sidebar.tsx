@@ -28,6 +28,7 @@ import {
 import { useI18n, type Locale } from "@/lib/i18n";
 import { projectColor, type Project, type ProjectFolder, type View } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { ThemeControl } from "./ThemeControl";
 
 interface SidebarProps {
   view: View;
@@ -362,6 +363,7 @@ export function Sidebar({
       </nav>
 
       <div className="border-t border-border px-5 py-4">
+        <ThemeControl className="pb-4" />
         <div className="flex items-center justify-between gap-2 pb-4">
           <span className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <Languages className="size-3.5" strokeWidth={1.5} />

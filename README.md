@@ -42,6 +42,7 @@ API keys usually end up scattered across notes apps, spreadsheets, `.env` files,
 - Optional Windows Hello unlock (Windows only). The master password is protected with Windows DPAPI and never leaves the machine.
 - Lock from the app or the tray. Closing the window can keep Chaves running in the background.
 - Portuguese, English, and Chinese interface, with the choice saved locally.
+- Light, dark, or automatic theme that follows the computer's setting.
 - Import of older Chaves vaults.
 - Keyboard: `Ctrl K` (or `⌘K`) focuses search, `Esc` clears it.
 - No account, no sync, no analytics, no network requests.

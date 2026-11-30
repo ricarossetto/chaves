@@ -549,7 +549,7 @@ export default function App() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(60% 55% at 50% 10%, rgba(138,119,72,0.09), transparent 70%)",
+              "radial-gradient(60% 55% at 50% 10%, var(--glow-warm), transparent 70%)",
           }}
         />
         {/* The first frame is the vault being read and decrypted. A hairline
